@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "description": "Generic, non-sample-specific signatures. These corroborate capstone findings and never cause a MATCH on their own.",
+  "signatures": [
+    {
+      "id": "SIG_PEB_X64",
+      "name": "x64 PEB access (gs:[0x60])",
+      "type": "bytes",
+      "pattern": "65488B042560000000",
+      "family": "loader_core",
+      "severity": "WEAK",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Reads the Process Environment Block through gs:[0x60]."
+    },
+    {
+      "id": "SIG_PEB_X86",
+      "name": "x86 PEB access (fs:[0x30])",
+      "type": "bytes",
+      "pattern": "64A130000000",
+      "family": "loader_core",
+      "severity": "WEAK",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Reads the Process Environment Block through fs:[0x30]."
+    },
+    {
+      "id": "SIG_FF25_STUB",
+      "name": "Written FF 25 indirect-jump stub",
+      "type": "bytes",
+      "pattern": "66C700FF25",
+      "family": "loader_core",
+      "severity": "WEAK",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Writes the first bytes of a jmp qword ptr [rip+0] hook stub."
+    },
+    {
+      "id": "SIG_USER32_STRING",
+      "name": "user32.dll literal",
+      "type": "string",
+      "pattern": "user32.dll",
+      "family": "hotkey_core",
+      "severity": "INFO",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Loads user32.dll at runtime."
+    },
+    {
+      "id": "SIG_REGISTERHOTKEY_STRING",
+      "name": "RegisterHotKey literal",
+      "type": "string",
+      "pattern": "RegisterHotKey",
+      "family": "hotkey_core",
+      "severity": "WEAK",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Contains the RegisterHotKey API name."
+    },
+    {
+      "id": "SIG_LOADLIBRARY_STRING",
+      "name": "LoadLibraryA literal",
+      "type": "string",
+      "pattern": "LoadLibraryA",
+      "family": "loader_core",
+      "severity": "INFO",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Contains the LoadLibraryA API name."
+    },
+    {
+      "id": "SIG_GETPROCADDRESS_STRING",
+      "name": "GetProcAddress literal",
+      "type": "string",
+      "pattern": "GetProcAddress",
+      "family": "loader_core",
+      "severity": "INFO",
+      "confidence": "low",
+      "scope": "ep",
+      "description": "Contains the GetProcAddress API name."
+    }
+  ]
+}

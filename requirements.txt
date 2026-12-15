@@ -1,0 +1,8 @@
+# Core dependencies
+pefile>=2023.2.7
+capstone>=5.0.1
+rich>=13.0.0
+
+# Optional dependencies (the detector degrades gracefully without them)
+# lief>=0.14.0          # cross-check of the hand-written PE parser
+# yara-python>=4.5.0    # optional YARA rule support
